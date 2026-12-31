@@ -1,0 +1,38 @@
+{
+  "_note": "Synthetic sample policies. Route patterns use exact paths or a trailing /* wildcard.",
+  "policies": [
+    {
+      "id": "pol_search",
+      "name": "Search burst allowance (sample)",
+      "route_pattern": "/search/*",
+      "method": "",
+      "algorithm": "token_bucket",
+      "capacity": 20,
+      "refill_per_second": 2,
+      "priority": 10,
+      "enabled": true
+    },
+    {
+      "id": "pol_reports",
+      "name": "Reports strict window (sample)",
+      "route_pattern": "/reports/*",
+      "method": "GET",
+      "algorithm": "sliding_window",
+      "window_limit": 30,
+      "window_seconds": 60,
+      "priority": 10,
+      "enabled": true
+    },
+    {
+      "id": "pol_writes",
+      "name": "Write protection (sample)",
+      "route_pattern": "/api/*",
+      "method": "POST",
+      "algorithm": "token_bucket",
+      "capacity": 5,
+      "refill_per_second": 0.5,
+      "priority": 20,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "_note": "Synthetic sample data for local development only. Raw keys are never stored or returned after creation.",
+  "keys": [
+    {
+      "id": "key_demo",
+      "name": "Synthetic demo key",
+      "prefix": "gw_live_demo",
+      "scopes": [
+        "proxy",
+        "read:usage"
+      ],
+      "enabled": true,
+      "created_at": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "key_sample_mobile",
+      "name": "Synthetic mobile client",
+      "prefix": "gw_live_9f2c",
+      "scopes": [
+        "proxy"
+      ],
+      "enabled": true,
+      "created_at": "2026-12-28T00:05:00Z"
+    },
+    {
+      "id": "key_sample_retired",
+      "name": "Synthetic retired integration",
+      "prefix": "gw_live_41ab",
+      "scopes": [
+        "proxy"
+      ],
+      "enabled": false,
+      "created_at": "2026-12-20T00:00:00Z"
+    }
+  ]
+}

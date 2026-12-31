@@ -1,0 +1,215 @@
+openapi: 3.0.3
+info:
+  title: API Gateway Rate Limiter
+  version: 1.0.0
+  description: >
+    Rate-limiting API gateway with API-key scopes, route policies and a
+    circuit breaker. Sample values in this document are synthetic.
+  contact:
+    name: Aryan Gupta
+servers:
+  - url: http://localhost:8080
+    description: Local development
+tags:
+  - name: Health
+  - name: Admin
+  - name: Proxy
+paths:
+  /healthz:
+    get:
+      tags: [Health]
+      summary: Liveness check
+      responses:
+        "200":
+          description: Gateway process is alive
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+  /readyz:
+    get:
+      tags: [Health]
+      summary: Readiness check including circuit-breaker state
+      responses:
+        "200": { description: Ready }
+        "503": { description: Degraded - circuit breaker open }
+  /admin/usage:
+    get:
+      tags: [Admin]
+      summary: Metrics, circuit-breaker state and recent requests
+      security: [{ AdminToken: [] }]
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 500, default: 50 }
+      responses:
+        "200": { description: Usage snapshot }
+        "401": { $ref: "#/components/responses/Unauthorised" }
+  /admin/keys:
+    get:
+      tags: [Admin]
+      summary: List API keys (prefixes and scopes only, never raw keys)
+      security: [{ AdminToken: [] }]
+      responses:
+        "200": { description: Key list }
+        "401": { $ref: "#/components/responses/Unauthorised" }
+    post:
+      tags: [Admin]
+      summary: Create an API key (raw value returned once)
+      security: [{ AdminToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string, example: "Synthetic mobile client" }
+                scopes:
+                  type: array
+                  items: { $ref: "#/components/schemas/Scope" }
+                  example: ["proxy", "read:usage"]
+      responses:
+        "201": { description: Key created; store the raw api_key now }
+        "400": { description: Validation failed }
+        "401": { $ref: "#/components/responses/Unauthorised" }
+  /admin/keys/{id}:
+    patch:
+      tags: [Admin]
+      summary: Enable or disable an API key
+      security: [{ AdminToken: [] }]
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [enabled]
+              properties:
+                enabled: { type: boolean }
+      responses:
+        "200": { description: Updated }
+        "404": { description: Key not found }
+    delete:
+      tags: [Admin]
+      summary: Delete an API key
+      security: [{ AdminToken: [] }]
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses:
+        "204": { description: Deleted }
+        "404": { description: Key not found }
+  /admin/policies:
+    get:
+      tags: [Admin]
+      summary: List rate-limit policies
+      security: [{ AdminToken: [] }]
+      responses:
+        "200": { description: Policy list }
+    post:
+      tags: [Admin]
+      summary: Create a rate-limit policy
+      security: [{ AdminToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePolicy"
+      responses:
+        "201": { description: Policy created }
+        "400": { description: Validation failed }
+  /admin/policies/{id}:
+    delete:
+      tags: [Admin]
+      summary: Delete a rate-limit policy
+      security: [{ AdminToken: [] }]
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses:
+        "204": { description: Deleted }
+        "404": { description: Policy not found }
+  /proxy/{path}:
+    get:
+      tags: [Proxy]
+      summary: Forward a request to the upstream service (any method works)
+      security: [{ ApiKey: [] }]
+      parameters:
+        - name: path
+          in: path
+          required: true
+          schema: { type: string }
+          description: Upstream path, for example search/items
+      responses:
+        "200": { description: Upstream response, with X-RateLimit-* headers }
+        "401": { $ref: "#/components/responses/Unauthorised" }
+        "403": { description: API key lacks the proxy scope }
+        "429":
+          description: Rate limit exceeded
+          headers:
+            Retry-After:
+              schema: { type: integer }
+              description: Seconds to wait before retrying
+            X-RateLimit-Limit:
+              schema: { type: integer }
+            X-RateLimit-Remaining:
+              schema: { type: integer }
+            X-RateLimit-Reset:
+              schema: { type: integer, description: Unix epoch seconds }
+        "502": { description: Upstream unreachable }
+        "503": { description: Circuit breaker open }
+components:
+  securitySchemes:
+    AdminToken:
+      type: apiKey
+      in: header
+      name: X-Admin-Token
+    ApiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string }
+  responses:
+    Unauthorised:
+      description: Missing or invalid credentials
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Health:
+      type: object
+      properties:
+        status: { type: string, example: ok }
+        service: { type: string, example: api-gateway-rate-limiter }
+        environment: { type: string, example: development }
+        time: { type: string, format: date-time }
+    Scope:
+      type: string
+      enum: ["proxy", "read:usage", "manage:keys", "manage:policies", "admin"]
+    CreatePolicy:
+      type: object
+      required: [name, route_pattern, algorithm]
+      properties:
+        name: { type: string, example: "Search burst allowance (sample)" }
+        route_pattern: { type: string, example: "/search/*" }
+        method: { type: string, example: GET, description: Empty means any method }
+        algorithm: { type: string, enum: ["token_bucket", "sliding_window"] }
+        capacity: { type: integer, example: 20 }
+        refill_per_second: { type: number, example: 2 }
+        window_limit: { type: integer, example: 30 }
+        window_seconds: { type: integer, example: 60 }
+        priority: { type: integer, example: 10 }
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string, example: rate_limited }
+            message: { type: string }

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="API Gateway Rate Limiter banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2a5c"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" fill="url(#bg)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2">
+    <circle cx="1020" cy="60" r="150"/>
+    <circle cx="1020" cy="60" r="95"/>
+    <circle cx="110" cy="330" r="120"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="70" y="105" font-size="26" font-weight="700" letter-spacing="6" fill="#93c5fd">GO · TYPESCRIPT · POSTGRESQL</text>
+    <text x="68" y="175" font-size="64" font-weight="800" fill="#ffffff">API Gateway</text>
+    <text x="68" y="245" font-size="64" font-weight="800" fill="#ffffff">Rate Limiter</text>
+    <text x="70" y="300" font-size="25" fill="#dbeafe">API-key scopes · token bucket + sliding window · circuit breaker</text>
+  </g>
+  <g transform="translate(880 150)">
+    <rect x="0" y="0" width="250" height="130" rx="18" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.45"/>
+    <g font-family="ui-monospace, Menlo, monospace" font-size="19" fill="#ffffff">
+      <text x="24" y="42">X-RateLimit-Limit: 20</text>
+      <text x="24" y="74">Remaining: 17</text>
+      <text x="24" y="106" fill="#fbbf24">429 → Retry-After: 1</text>
+    </g>
+  </g>
+</svg>

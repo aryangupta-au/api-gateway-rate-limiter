@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Admin dashboard preview with synthetic sample data">
+  <rect width="1200" height="700" fill="#f6f7fb"/>
+  <rect x="40" y="36" width="1120" height="628" rx="22" fill="#ffffff" stroke="#dde3ee"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="80" y="92" font-size="15" font-weight="700" letter-spacing="4" fill="#2563eb">API GATEWAY</text>
+    <text x="80" y="132" font-size="36" font-weight="800" fill="#17233b">Rate Limiter Dashboard</text>
+    <rect x="950" y="86" width="160" height="36" rx="18" fill="#dcfce7"/>
+    <text x="1030" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">Gateway healthy</text>
+    <!-- stat cards (synthetic sample values) -->
+    <g>
+      <rect x="80" y="165" width="240" height="110" rx="16" fill="#ffffff" stroke="#dde3ee"/>
+      <rect x="80" y="165" width="240" height="6" rx="3" fill="#cbd5e1"/>
+      <text x="104" y="202" font-size="14" font-weight="700" fill="#5b6b85">TOTAL REQUESTS</text>
+      <text x="104" y="244" font-size="38" font-weight="800" fill="#17233b">1,284</text>
+      <rect x="345" y="165" width="240" height="110" rx="16" fill="#ffffff" stroke="#dde3ee"/>
+      <rect x="345" y="165" width="240" height="6" rx="3" fill="#15803d"/>
+      <text x="369" y="202" font-size="14" font-weight="700" fill="#5b6b85">ALLOWED</text>
+      <text x="369" y="244" font-size="38" font-weight="800" fill="#17233b">1,102</text>
+      <rect x="610" y="165" width="240" height="110" rx="16" fill="#ffffff" stroke="#dde3ee"/>
+      <rect x="610" y="165" width="240" height="6" rx="3" fill="#d97706"/>
+      <text x="634" y="202" font-size="14" font-weight="700" fill="#5b6b85">RATE LIMITED</text>
+      <text x="634" y="244" font-size="38" font-weight="800" fill="#17233b">149</text>
+      <rect x="875" y="165" width="240" height="110" rx="16" fill="#ffffff" stroke="#dde3ee"/>
+      <rect x="875" y="165" width="240" height="6" rx="3" fill="#15803d"/>
+      <text x="899" y="202" font-size="14" font-weight="700" fill="#5b6b85">CIRCUIT BREAKER</text>
+      <text x="899" y="244" font-size="38" font-weight="800" fill="#17233b">Closed</text>
+    </g>
+    <!-- chart -->
+    <text x="80" y="335" font-size="20" font-weight="800" fill="#17233b">Request outcomes</text>
+    <g font-size="15">
+      <text x="80" y="378" fill="#5b6b85">Allowed</text>
+      <rect x="230" y="358" width="620" height="28" rx="7" fill="#2563eb"/>
+      <text x="862" y="378" font-weight="700" fill="#17233b">1,102</text>
+      <text x="80" y="424" fill="#5b6b85">Rate limited</text>
+      <rect x="230" y="404" width="84" height="28" rx="7" fill="#d97706"/>
+      <text x="326" y="424" font-weight="700" fill="#17233b">149</text>
+      <text x="80" y="470" fill="#5b6b85">Unauthorised</text>
+      <rect x="230" y="450" width="18" height="28" rx="7" fill="#dc2626"/>
+      <text x="260" y="470" font-weight="700" fill="#17233b">33</text>
+    </g>
+    <!-- table rows -->
+    <text x="80" y="535" font-size="20" font-weight="800" fill="#17233b">Recent requests</text>
+    <g font-size="15" fill="#17233b" font-family="ui-monospace, Menlo, monospace">
+      <text x="80" y="572">GET  /proxy/search/items</text>
+      <text x="620" y="572">200</text>
+      <text x="700" y="572" fill="#15803d">Allowed</text>
+      <text x="80" y="606">GET  /proxy/search/items</text>
+      <text x="620" y="606">429</text>
+      <text x="700" y="606" fill="#d97706">Rate limited</text>
+    </g>
+    <text x="80" y="645" font-size="13" fill="#5b6b85" font-family="Segoe UI, Arial, sans-serif">Preview with synthetic sample data — not production metrics.</text>
+  </g>
+</svg>

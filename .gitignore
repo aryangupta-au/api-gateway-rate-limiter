@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+bin/
+*.exe
+*.test
+coverage.out
+.env
+.DS_Store
+dashboard/dist/
+*.log

@@ -1,0 +1,49 @@
+{
+  "_note": "Synthetic sample usage rows. IP addresses use the documentation range 203.0.113.0/24 (RFC 5737).",
+  "recent_requests": [
+    {
+      "id": "use_sample_1",
+      "api_key_id": "key_demo",
+      "client_ip": "203.0.113.10",
+      "method": "GET",
+      "path": "/proxy/search/items",
+      "status_code": 200,
+      "decision": "allowed",
+      "latency_ms": 18.4,
+      "created_at": "2026-12-28T01:00:00Z"
+    },
+    {
+      "id": "use_sample_2",
+      "api_key_id": "key_demo",
+      "client_ip": "203.0.113.10",
+      "method": "GET",
+      "path": "/proxy/search/items",
+      "status_code": 429,
+      "decision": "rate_limited",
+      "latency_ms": 1.2,
+      "created_at": "2026-12-28T01:00:05Z"
+    },
+    {
+      "id": "use_sample_3",
+      "api_key_id": "",
+      "client_ip": "203.0.113.44",
+      "method": "GET",
+      "path": "/proxy/reports/daily",
+      "status_code": 401,
+      "decision": "unauthorised",
+      "latency_ms": 0.8,
+      "created_at": "2026-12-28T01:01:00Z"
+    },
+    {
+      "id": "use_sample_4",
+      "api_key_id": "key_sample_mobile",
+      "client_ip": "203.0.113.21",
+      "method": "POST",
+      "path": "/proxy/api/orders",
+      "status_code": 201,
+      "decision": "allowed",
+      "latency_ms": 42.7,
+      "created_at": "2026-12-28T01:02:00Z"
+    }
+  ]
+}

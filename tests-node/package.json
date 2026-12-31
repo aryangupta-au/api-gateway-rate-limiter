@@ -1,0 +1,10 @@
+{
+  "name": "api-gateway-reference-harness",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free Node.js reference implementation of the gateway algorithms, mirroring the Go logic so behaviour can be verified without a Go toolchain.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
